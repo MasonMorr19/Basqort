@@ -2,6 +2,17 @@
 
 An innovative language learning app combining Memory Palace techniques, the Method of Loci, and the Major Memory System to learn Bashkir language and culture.
 
+## Bashkir voice (December 2026)
+
+New Bashkir work happens here; the app itself lives in
+[Bashkort_Dictionary](https://github.com/MasonMorr19/Bashkort_Dictionary). See
+[docs/bashkir-palace-plan.md](docs/bashkir-palace-plan.md) for the plan and the ideas list.
+
+`py tools/bashkir_voice/make_audio_bak.py --app <path to bashkir_memory_palace_enhanced_app>`
+records every Bashkir word and sentence once with Meta's MMS Bashkir voice, which says all of
+ә ө ү ҙ ҫ һ ҡ ғ ң (gTTS used a Russian voice). Needs `pip install transformers torch av`.
+`--list` only counts, `--limit 20` makes a small first batch. Tests: `python -m unittest discover tests`.
+
 ## Features
 
 - 🎙️ **Audio Processing**: Transcribe and translate Bashkir audio using Whisper AI
