@@ -1,0 +1,107 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   RUSSIAN MEMORY PALACE v8 — THE BARZAKH EDITION
+   Base Styles
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: #0a0a0f;
+  color: #e8e4d9;
+  font-family: 'Palatino', 'Georgia', 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a4a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a5a;
+}
+
+/* Selection styling */
+::selection {
+  background: #4a1a6b;
+  color: #f4d03f;
+}
+
+/* Focus outline for accessibility */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #b8960c;
+  outline-offset: 2px;
+}
+
+/* Input placeholder styling */
+input::placeholder {
+  color: #8890a0;
+  opacity: 0.7;
+}
+
+/* Remove default button styles */
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+/* Smooth transitions */
+button, input, div {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Prevent text selection on interactive elements */
+button {
+  user-select: none;
+}
+
+/* Table base styles */
+table {
+  border-collapse: collapse;
+}
+
+/* Link styling */
+a {
+  color: #b8960c;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #f4d03f;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+}
