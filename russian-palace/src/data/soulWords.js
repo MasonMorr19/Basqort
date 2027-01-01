@@ -1,6 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// STRENGTHSFINDER SOUL CARTOGRAPHY — Mason's Inner Library
-// Deliberative • Intellection • Restorative • Connectedness • Strategic
+// FIVE REFLECTIVE STUDY THEMES — generic vocabulary categories
 // ═══════════════════════════════════════════════════════════════════════════════
 
 export const SOUL_WORDS = {

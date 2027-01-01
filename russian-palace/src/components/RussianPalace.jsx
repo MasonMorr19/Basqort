@@ -1,5 +1,6 @@
 import React from 'react';
 import { usePalace } from '../hooks/usePalace';
+import { wordIdentity } from '../hooks/palaceState.js';
 import {
   C,
   s,
@@ -568,16 +569,16 @@ const SituationsTab = ({ categories, situationCategory, setSituationCategory, to
         {CATEGORY_LABELS[situationCategory]} ({categories[situationCategory]?.length || 0} phrases)
       </h3>
       <div style={{ display: 'grid', gap: '8px' }}>
-        {(categories[situationCategory] || []).map((w, i) => (
+        {(categories[situationCategory] || []).map((w) => (
           <div
-            key={i}
+            key={w.id}
             onClick={() => toggleWord(w)}
             style={{
               ...s.bg(C.void, 0.4),
               ...s.pad(12),
               borderRadius: '8px',
               cursor: 'pointer',
-              borderLeft: `3px solid ${selectedWords.some((x) => x.r === w.r) ? C.violet : C.tomb}`,
+              borderLeft: `3px solid ${selectedWords.some((x) => wordIdentity(x) === wordIdentity(w)) ? C.violet : C.tomb}`,
             }}
           >
             <p style={{ margin: 0, ...styles.ruText, fontSize: '18px' }}>{w.r}</p>
@@ -694,7 +695,7 @@ const BuilderTab = ({ selectedWords, clearSelected, removeLastWord, addWord, cat
         {['я', 'ты', 'он', 'она', 'мы', 'вы', 'они', 'это', 'кто', 'что'].map((w, i) => (
           <button
             key={i}
-            onClick={() => addWord({ r: w, e: '' })}
+            onClick={() => addWord({ id: `quick-pronoun:${w}`, r: w, e: '', cat: 'quick' })}
             style={{
               ...s.pad(8),
               margin: '4px',
@@ -737,7 +738,7 @@ const SoulTab = ({ currentStrength, setStrength, toggleWord, selectedWords }) =>
   <>
     <div style={{ ...styles.card, textAlign: 'center', borderColor: C.violet }}>
       <h2 style={{ ...s.txt(20, C.violet, 'bold'), margin: '0 0 8px' }}>🌙 Soul Cartography</h2>
-      <p style={styles.enText}>StrengthsFinder vocabulary — Mason's Inner Library</p>
+      <p style={styles.enText}>Reflective vocabulary — five general study themes</p>
     </div>
     {getStrengthKeys().map((key) => {
       const str = SOUL_WORDS[key];
@@ -750,23 +751,27 @@ const SoulTab = ({ currentStrength, setStrength, toggleWord, selectedWords }) =>
           {currentStrength === key && (
             <>
               <div style={{ ...s.flex('flex-start', 'center', 0), marginTop: '12px' }}>
-                {str.words.map(([r, e], i) => (
+                {str.words.map(([r, e], i) => {
+                  const word = { id: `soul:${key}:${i}`, r, e, cat: 'soul' };
+                  const selected = selectedWords.some((x) => wordIdentity(x) === wordIdentity(word));
+                  return (
                   <button
-                    key={i}
-                    onClick={() => toggleWord({ r, e, cat: 'soul' })}
+                    key={word.id}
+                    onClick={() => toggleWord(word)}
                     style={{
                       ...s.pad(8),
                       margin: '4px',
-                      ...s.txt(14, selectedWords.find((x) => x.r === r) ? '#fff' : C.parchment, 'bold'),
-                      ...s.bdr(selectedWords.find((x) => x.r === r) ? C.violet : C.tomb, 2, 8),
-                      background: selectedWords.find((x) => x.r === r) ? C.purple : 'transparent',
+                      ...s.txt(14, selected ? '#fff' : C.parchment, 'bold'),
+                      ...s.bdr(selected ? C.violet : C.tomb, 2, 8),
+                      background: selected ? C.purple : 'transparent',
                       cursor: 'pointer',
                     }}
                   >
                     <span style={{ ...styles.ruText, fontSize: '14px' }}>{r}</span>
                     <span style={{ ...styles.enText, display: 'block' }}>{e}</span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
               <p
                 style={{

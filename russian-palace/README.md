@@ -1,16 +1,17 @@
-# React + Vite
+# Russian Memory Palace — The Barzakh Edition (v8)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A standalone React and Vite learning prototype. The vocabulary catalogue currently contains 1,178 entries across 19 categories (1,130 distinct Russian spellings; multiple senses are kept independently). This is a study project, not a linguistically verified dictionary.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use a compatible Node version (see the Vite package's engine requirements).
 
-## React Compiler
+- `npm ci`
+- `npm run test`
+- `npm run lint`
+- `npm run build`
+- `npm run dev`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Review before public release
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Verify literary quotation and motto provenance. Replace unverified quotations with original, clearly labelled reflection questions. The fictional character and station material is a study reference; it does not imply endorsement or adaptation rights. The five reflective vocabulary themes are general study categories, not a personal profile.

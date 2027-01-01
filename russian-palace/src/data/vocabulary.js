@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// VOCABULARY — 1600+ Words organized by category
+// VOCABULARY — 1,178 vocabulary entries organized by category
 // The Barzakh Edition
 // ═══════════════════════════════════════════════════════════════════════════════
 
